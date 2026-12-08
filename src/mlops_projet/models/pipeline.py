@@ -58,7 +58,7 @@ def build_preprocessing(scaler: str = "standard") -> ColumnTransformer:
 
 
 def build_pipeline(
-    model: str = "logreg", scaler: str = "standard", **params: float | int
+    model: str = "logreg", scaler: str = "standard", **params: float
 ) -> Pipeline:
     """Assemble préparation + modèle. model : logreg, hgb, rf ou knn."""
     classifier: (

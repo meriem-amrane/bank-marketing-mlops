@@ -8,8 +8,8 @@ import argparse
 import pandas as pd
 from sklearn.model_selection import GridSearchCV, StratifiedKFold
 
-from mlops_projet.data.split import charger_et_decouper
 from mlops_projet.models.pipeline import MODELES, SCALERS, build_pipeline
+from mlops_projet.models.split import charger_et_decouper
 
 # "modele__C" = le paramètre C de l'étape "modele" du pipeline
 GRILLES: dict[str, dict[str, list[float | int | None]]] = {

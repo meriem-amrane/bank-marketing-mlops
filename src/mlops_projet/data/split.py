@@ -25,12 +25,3 @@ def charger_et_decouper() -> tuple[
         X_temp, y_temp, test_size=VAL_SIZE, random_state=SEED, stratify=y_temp  # ← le reste
     )
     return X_train, X_val, X_test, y_train, y_val, y_test  # dans cet ordre
-
-
-
-
-from mlops_projet.data.load import load_bank_data
-from mlops_projet.features.build import build_features, build_target
-from mlops_projet.models.pipeline import build_preprocessing
-df = load_bank_data()
-print(build_preprocessing('robust').fit_transform(build_features(df), build_target(df)).shape)

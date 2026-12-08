@@ -36,7 +36,7 @@ CATEGORIELLES = [
     "poutcome",
     "tranche_age",
 ]
-CIBLE_ENCODEE = ["month"]
+TAUX_MOIS = ["month"]
 
 
 MODELES = ["logreg", "hgb", "rf", "knn"]
@@ -52,7 +52,7 @@ def build_preprocessing(scaler: str = "standard") -> ColumnTransformer:
         [
             ("numeriques", SCALERS[scaler](), NUMERIQUES),
             ("categorielles", OneHotEncoder(handle_unknown="ignore"), CATEGORIELLES),
-            ("taux_mois", TargetEncoder(cv=plis), CIBLE_ENCODEE),
+            ("taux_mois", TargetEncoder(cv=plis), TAUX_MOIS),
         ]
     )
 

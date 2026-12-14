@@ -7,4 +7,4 @@ mlflow.db
 mlruns/
 lots_a_venir/
 rapport_derive.json
-models/
+modele/

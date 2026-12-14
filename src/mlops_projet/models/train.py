@@ -6,6 +6,7 @@ Usage : uv run python -m mlops_projet.models.train --model hgb [--register]
 import argparse
 import hashlib
 import subprocess
+from pathlib import Path
 
 import mlflow
 import numpy as np
@@ -34,9 +35,9 @@ def main() -> None:
     args = parser.parse_args()
 
     X_train, X_val, X_test, y_train, y_val, y_test = charger_et_decouper()
-    md5 = hashlib.md5(open(DATA_PATH, "rb").read()).hexdigest()  # empreinte des données
+    md5 = hashlib.md5(Path(DATA_PATH).read_bytes()).hexdigest()  # empreinte des données
     dirty = subprocess.run(["git", "status", "--porcelain"],
-                           capture_output=True, text=True).stdout != ""
+                           check=False, capture_output=True, text=True).stdout != ""
     if args.register and dirty:  # un candidat à la prod vient d'un code commité
         raise SystemExit("Refusé : commitez d'abord vos modifications avant --register.")
 

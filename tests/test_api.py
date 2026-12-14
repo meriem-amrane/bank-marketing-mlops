@@ -2,7 +2,7 @@ import json
 
 import pytest
 import skops.io as sio
-from fastapi.testclient import TestClient  # appelle l'API sans lancer de serveur (via httpx)
+from fastapi.testclient import TestClient  # appelle l'API sans serveur
 
 from mlops_projet.models.pipeline import build_pipeline
 from mlops_projet.serving import api

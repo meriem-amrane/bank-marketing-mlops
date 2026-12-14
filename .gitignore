@@ -6,4 +6,4 @@ __pycache__/
 mlflow.db
 mlruns/
 lots_a_venir/
-rapport_derive.json
+rapport_derive.jsonmodele/
